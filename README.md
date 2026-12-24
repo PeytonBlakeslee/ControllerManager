@@ -1,6 +1,10 @@
 ![Controller Manager](assets/banner.svg)
 
+[![Latest release](https://img.shields.io/github/v/release/PeytonBlakeslee/ControllerManager?label=release)](https://github.com/PeytonBlakeslee/ControllerManager/releases/latest) ![Games: Borderlands 2 and The Pre-Sequel](https://img.shields.io/badge/games-BL2%20%7C%20TPS-orange) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Separate controller layouts for walking and driving, look sensitivity, and controller shortcuts for your other mods, in Borderlands 2 and Borderlands: The Pre-Sequel.
+
+**[Download](https://github.com/PeytonBlakeslee/ControllerManager/releases/latest)** · [Installation](#installation) · [User guide](mod/ControllerManager/README.md) · [Report a problem](https://github.com/PeytonBlakeslee/ControllerManager/issues)
 
 ## Features
 
@@ -20,7 +24,14 @@ You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for
 
 GitHub's own "Source code" downloads can't be installed.
 
-## Settings and help
+## Main settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Use Custom Bindings | Off | Turns on your own Walking and Driving layouts. |
+| Look sensitivities | 1.00 | Horizontal and vertical, from 0.00 to 5.00, for hip-fire, aiming and vehicles. |
+| Auto-Swap Conflicts | On | Gives the old button to an action whose button you just took. |
+| Mod Shortcuts | None | Puts actions of your other mods on controller buttons. |
 
 The [user guide](mod/ControllerManager/README.md) explains every setting and what to do when something goes wrong.
 
