@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="240" viewBox="0 0 1280 240" role="img">
   <title>Controller Manager</title>
-  <rect width="1280" height="240" rx="12" fill="#1f2328"/>
-  <rect x="1.5" y="1.5" width="1277" height="237" rx="10.5" fill="none" stroke="#75B8FF" stroke-width="3"/>
+  <rect width="1280" height="240" rx="12" fill="#75B8FF"/>
   <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="56" y="100" font-size="60" font-weight="600" fill="#75B8FF">Controller Manager</text>
-    <text x="56" y="148" font-size="28" fill="#ffffff">Controller layouts, look sensitivity and mod shortcuts</text>
-    <text x="56" y="192" font-size="22" fill="#75B8FF">Borderlands 2 and Borderlands: The Pre-Sequel</text>
+    <text x="56" y="100" font-size="60" font-weight="600" fill="#0d1117">Controller Manager</text>
+    <text x="56" y="148" font-size="28" fill="#0d1117">Controller layouts, look sensitivity and mod shortcuts</text>
+    <text x="56" y="192" font-size="22" fill="#24292f">Borderlands 2 and Borderlands: The Pre-Sequel</text>
   </g>
 </svg>
