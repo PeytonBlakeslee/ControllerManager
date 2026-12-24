@@ -1,36 +1,18 @@
-# Game and SDK generated files
+# Built files
+dist/
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-*.dll
-*.exe
-*.pdb
-*.obj
-build/
-dist/
 *.sdkmod
 *.zip
-*.7z
-# Local settings, sensitive files, logs and test artifacts
-.env
-.env.*
-!.env.example
-*.pem
+
+# Local files that must never be committed
+.env*
 *.key
-*.pfx
-*.p12
-credentials.json
-secrets.json
+*.pem
 *.log
 *.dmp
 *.bak
-*.tmp
-.pytest_cache/
-.mypy_cache/
+settings/
 .venv/
-.vs/
+.vscode/
 .idea/
-reports/
-mod/*/reports/
-mod/*/settings/

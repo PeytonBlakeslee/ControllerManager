@@ -1,26 +1,62 @@
-# Controller Manager 1.0.0
+# Controller Manager 2.6.0
 
-Customize Walking and Driving controller bindings, look sensitivity, and shortcuts for compatible SDK mods in Borderlands 2. The mod does not replace your keyboard mappings.
+Separate controller layouts for walking and driving, look sensitivity, and controller shortcuts for your other mods, in Borderlands 2 and Borderlands: The Pre-Sequel.
 
-## Install or update
+## Install
 
-1. Exit the game. Back up `sdk_mods/ControllerManager/` and its saved settings (usually `sdk_mods/settings/ControllerManager.json`).
-2. Extract the matching **Player ZIP** into `Borderlands 2/sdk_mods/`. Remove old numbered or duplicate installations; do not mix Developer files.
-3. Confirm `sdk_mods/ControllerManager/__init__.py`, restart the game, and enable **Controller Manager** in the SDK Mods menu.
+You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
-Keep old Controller Customizer and Controller Binds mods disabled; Controller Deadzone Control can remain installed separately. Restore your backup to roll back.
+1. Close the game.
+2. Delete the `sdk_mods/ControllerManager` folder if you have an older version. Your settings are stored separately and are kept.
+3. Download the ZIP from the [Releases page](https://github.com/PeytonBlakeslee/ControllerManager/releases) and extract it into the game's `sdk_mods` folder, so that `sdk_mods/ControllerManager/__init__.py` exists.
+4. Start the game and open the Mods menu. Enable Controller Manager if it isn't already.
 
-## Basic setup
+GitHub's own "Source code" downloads can't be installed.
 
-- **Use Custom Bindings:** Off by default. Turn On for separate Walking and Driving controller layouts.
-- **Auto-Swap Conflicts:** On by default. Reassigns a displaced action where possible instead of leaving it Unbound.
-- **Look sensitivity:** Independent hip-fire, ADS, and vehicle horizontal/vertical controls, 0.00–5.00 in 0.05 steps (default 1.00).
-- **Mod Shortcuts:** Assign compatible SDK actions to a controller button, with optional Start/Back modifier. Requires Manager Enabled, not Custom Bindings.
+To uninstall, close the game and delete the `sdk_mods/ControllerManager` folder.
 
-In the binding menu, use **A or Enter** to change a button, **X** to unbind, **Y** for Default, and **D-pad Left/Right** for sensitivity. Resets require confirmation.
+## Walking and Driving
 
-## Compatibility and support
+Turn on **Use Custom Bindings** (off by default) to use your own layouts. They switch automatically when you enter or leave a vehicle.
 
-Windows Borderlands 2 with a local controller is the primary Player target. TPS is experimental and untested in-game; co-op host/client separation and Proton/Wine are unverified. Native Linux BL2 is unsupported by this package. Other mods' shortcuts retain their own gameplay restrictions.
+1. Open **Walking** or **Driving** in the mod's menu.
+2. Select an action to give it another button, set it to **Unbound**, or go back to **Default**.
+3. Adjust the look sensitivity: hip-fire and aiming for Walking, looking around for Driving. It goes from 0.00 to 5.00 and starts at 1.00. It only affects the stick, not the mouse.
 
-For menu instructions, troubleshooting, and rollback, see the [Controller Manager user guide](https://github.com/PeytonBlakeslee/ControllerManager/blob/main/docs/USER_GUIDE.md).
+## Menu controls
+
+- **A or Enter** changes a button, **X or Delete** unbinds it, **Y or Backspace** restores the default.
+- **D-pad Left/Right** adjusts a sensitivity, **Y or Backspace** sets it back to 1.00.
+- **B** goes back to the categories.
+- **Auto-Swap Conflicts** (on by default) gives the old button to an action whose button you just took. When off, that action becomes unbound.
+- Resets ask for confirmation.
+
+## Mod shortcuts
+
+**Mod Shortcuts** puts actions of your other mods on controller buttons. This works with **Use Custom Bindings** off, as long as Controller Manager is enabled.
+
+1. Pick the mod and the action, then choose **Change**.
+2. Choose **Start**, **Back** or **No modifier**, then press a button. **Y** clears the shortcut.
+3. While playing, hold Start or Back before pressing the button. Pressed on their own they still open their menus.
+
+A shortcut takes precedence over what the button normally does. A shortcut that is already in use moves to the new action, and a message says what changed. Shortcuts pause in menus, loading screens and cinematics. Combinations other than Start or Back plus a button are not supported. The actions of a disabled mod usually don't work, and restrictions of the other mod, such as being host only, still apply.
+
+## Settings and resets
+
+- **Reset Walking Settings** and **Reset Driving Settings** restore that layout and its sensitivities.
+- **Reset All Controller Settings** restores both layouts, all sensitivities and all shortcuts, and turns Use Custom Bindings off.
+- **Retry Pending Binding Restore** puts the game's own buttons back if that was interrupted while turning the mod off.
+
+If `ControllerManager.json` in `sdk_mods/settings` is ever unreadable, the mod starts with defaults and keeps the original as `ControllerManager.json.corrupt`.
+
+## If something goes wrong
+
+- **"! Controller Manager Needs Attention" in the menu:** select it to read why the mod stopped or paused.
+- **Bindings don't apply:** make sure the mod is enabled and Use Custom Bindings is on, and let go of all buttons.
+- **A shortcut does nothing:** check that the other mod is enabled and that the action works right now.
+- **A button seems stuck:** cancel any open dialog and let go of all buttons. If that doesn't help, turn the mod off, use Retry Pending Binding Restore, or restart the game.
+- **Anything else:** [Report it](https://github.com/PeytonBlakeslee/ControllerManager/issues) with the game, what you did, whether you were alone or in co-op, and the matching lines from `Binaries/Win32/Plugins/unrealsdk.log`. Remove personal names and paths first.
+
+## Compatibility
+
+Borderlands 2 and Borderlands: The Pre-Sequel on Windows, in single player. It only changes your own controls. Co-op is untested. It works together with Controller Deadzone Control. Do not use it alongside the older Controller Customizer or Controller Binds mods. Proton and Wine are untested.

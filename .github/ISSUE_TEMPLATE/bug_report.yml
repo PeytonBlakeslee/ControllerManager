@@ -1,73 +1,63 @@
 name: Bug report
-description: Report a reproducible problem with this mod.
+description: Report a problem with this mod.
 title: "[Bug] "
 body:
   - type: markdown
     attributes:
       value: |
-        Check the README and troubleshooting guide first. Remove usernames, personal paths, account details, and unrelated log data from attachments.
-  - type: input
-    id: versions
-    attributes:
-      label: Mod, PythonSDK, and mod-manager versions
-      placeholder: "Mod version; PythonSDK version; Willow2 version"
-    validations:
-      required: true
+        Please check the user guide first. Remove usernames, personal paths and account details from anything you attach.
   - type: dropdown
     id: game
     attributes:
       label: Game
       options:
         - Borderlands 2
-        - Borderlands: The Pre-Sequel (experimental; not gameplay-certified)
+        - "Borderlands: The Pre-Sequel"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Mod version and mod manager version
+      placeholder: "2.6.0; Willow2 Mod Manager 3.x"
     validations:
       required: true
   - type: dropdown
-    id: environment
+    id: platform
     attributes:
       label: Platform
       options:
         - Windows
-        - Windows build under Proton/Wine
-        - Native Linux (not currently supported)
-        - Other
+        - Proton or Wine (untested)
     validations:
       required: true
   - type: dropdown
     id: role
     attributes:
-      label: Session role
+      label: Were you alone or in co-op?
+      description: Co-op is untested, so reports about it are welcome.
       options:
-        - Single-player
+        - Single player
         - Co-op host
-        - Co-op client
-        - Not applicable
+        - Co-op guest
     validations:
       required: true
   - type: textarea
-    id: reproduction
+    id: steps
     attributes:
-      label: Steps to reproduce
-      description: Include relevant options and exact steps.
-      placeholder: "1. Enable...\n2. Enter...\n3. Observe..."
+      label: What did you do?
+      description: Include settings you changed and other mods you use.
     validations:
       required: true
   - type: textarea
-    id: expected
+    id: result
     attributes:
-      label: Expected behavior
+      label: What happened, and what did you expect?
     validations:
       required: true
   - type: textarea
-    id: actual
+    id: log
     attributes:
-      label: Actual behavior
-    validations:
-      required: true
-  - type: textarea
-    id: logs
-    attributes:
-      label: Relevant logs or screenshots (optional)
-      description: Only include redacted, directly relevant excerpts or captures.
-    validations:
-      required: false
+      label: Log lines (optional)
+      description: The lines around the problem from Binaries/Win32/Plugins/unrealsdk.log.
+      render: text

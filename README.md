@@ -1,60 +1,46 @@
 ![Controller Manager](assets/banner.svg)
 
-<p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#compatibility">Compatibility</a> ·
-  <a href="#documentation">Documentation</a>
-</p>
-
----
+Separate controller layouts for walking and driving, look sensitivity, and controller shortcuts for your other mods, in Borderlands 2 and Borderlands: The Pre-Sequel.
 
 ## Features
 
-- Create separate controller button layouts for **Walking** and **Driving**, with automatic switching.
-- Adjust horizontal and vertical sensitivity for hip-fire, aiming down sights, and vehicles.
-- Assign controller shortcuts to compatible SDK mod actions, with optional **Start** or **Back** modifiers.
-- Customize controller bindings without changing your keyboard controls.
+- Separate button layouts for **Walking** and **Driving**, switched automatically.
+- Horizontal and vertical look sensitivity for hip-fire, aiming and vehicles.
+- Controller shortcuts for actions of your other mods, optionally held with **Start** or **Back**.
+- Your keyboard controls are not changed.
 
 ## Installation
 
-1. Install [PythonSDK and Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/).
-2. Close Borderlands 2 and back up your existing `sdk_mods/ControllerManager/` folder and saved SDK settings.
-3. Download the matching **Player ZIP** from the [Releases page](https://github.com/PeytonBlakeslee/ControllerManager/releases), then extract its `ControllerManager/` folder into `Borderlands 2/sdk_mods/`. Remove duplicate or old numbered installations.
-4. Confirm `sdk_mods/ControllerManager/__init__.py`, then launch the game and enable **Controller Manager** in the SDK Mods menu.
+You need the [Willow2 Mod Manager](https://bl-sdk.github.io/willow2-mod-db/) for your game.
 
-**Download:** Use the matching Player ZIP on the [Releases page](https://github.com/PeytonBlakeslee/ControllerManager/releases). If no public download is listed, publication is still pending. GitHub's automatic source ZIP is not an installable Player package.
+1. Close the game.
+2. Delete the `sdk_mods/ControllerManager` folder if you have an older version. Your settings are stored separately and are kept.
+3. Download the ZIP from the [Releases page](https://github.com/PeytonBlakeslee/ControllerManager/releases) and extract it into the game's `sdk_mods` folder, so that `sdk_mods/ControllerManager/__init__.py` exists.
+4. Start the game and open the Mods menu. Enable Controller Manager if it isn't already.
 
-See the [user guide](docs/USER_GUIDE.md#install-update-or-rollback) for updates, rollback, and troubleshooting.
+GitHub's own "Source code" downloads can't be installed.
 
-## Usage
+## Settings and help
 
-1. Enable **Use Custom Bindings** to activate separate Walking and Driving controller layouts.
-2. Open **Walking** or **Driving** to change button assignments and sensitivity.
-3. Open **Mod Shortcuts** to bind compatible SDK mod actions to controller buttons.
-
-**Note:** Mod shortcuts require Controller Manager to be enabled, but work even when **Use Custom Bindings** is Off. [Controls and shortcut details](docs/USER_GUIDE.md#mod-shortcuts).
+The [user guide](mod/ControllerManager/README.md) explains every setting and what to do when something goes wrong.
 
 ## Compatibility
 
-**Windows Borderlands 2 with a local controller** is the primary Player target. Co-op input separation, The Pre-Sequel, and Proton/Wine remain unverified; native Linux BL2 is unsupported by this package.
+Borderlands 2 and Borderlands: The Pre-Sequel on Windows, in single player. It only changes your own controls. Co-op is untested. It works together with Controller Deadzone Control. Do not use it alongside the older Controller Customizer or Controller Binds mods. Proton and Wine are untested.
 
-Controller Deadzone Control is optional. Avoid running older Controller Customizer or Controller Binds mods alongside Manager. Other mods' shortcuts retain their own gameplay and co-op restrictions. [Compatibility details](docs/USER_GUIDE.md#compatibility-and-limitations).
+## More
 
-## Documentation
+[User guide](mod/ControllerManager/README.md) · [Changelog](CHANGELOG.md) · [Report a problem](https://github.com/PeytonBlakeslee/ControllerManager/issues) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-[User guide](docs/USER_GUIDE.md) · [Troubleshooting](docs/USER_GUIDE.md#troubleshooting) · [Report an issue](https://github.com/PeytonBlakeslee/ControllerManager/issues) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-
----
+This is an unofficial mod, not affiliated with Gearbox or 2K.
 
 <details>
-<summary>Other Borderlands 2 mods</summary>
+<summary>Other mods for Borderlands 2 and The Pre-Sequel</summary>
 
-- [No Warp Tunnel](https://github.com/PeytonBlakeslee/NoWarpTunnel)
 - [Auto Pickup](https://github.com/PeytonBlakeslee/AutoPickup)
-- [Loot Recovery](https://github.com/PeytonBlakeslee/LootRecovery)
 - [Controller Deadzone Control](https://github.com/PeytonBlakeslee/ControllerDeadzone)
+- [Loot Recovery](https://github.com/PeytonBlakeslee/LootRecovery)
+- [No Warp Tunnel](https://github.com/PeytonBlakeslee/NoWarpTunnel)
 - [OmniMovement](https://github.com/PeytonBlakeslee/OmniMovement)
 
 </details>

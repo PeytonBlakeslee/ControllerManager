@@ -1,7 +1,10 @@
 """Pure controller layouts, including deliberately unbound action bundles."""
+import copy
+
 KEYS = tuple('XboxTypeS_' + key for key in (
     'A','B','X','Y','LeftShoulder','RightShoulder','LeftTrigger','RightTrigger',
     'LeftThumbstick','RightThumbstick','DPad_Up','DPad_Down','DPad_Left','DPad_Right'))
+KEY_SET = frozenset(KEYS)
 SHORT = dict(zip(KEYS, ('A','B','X','Y','LB','RB','LT','RT','LS','RS','D-pad Up','D-pad Down','D-pad Left','D-pad Right')))
 FROM_SHORT = {value:key for key,value in SHORT.items()}
 _CANONICAL = {key.casefold():key for key in KEYS}
@@ -18,7 +21,7 @@ def resolve_keys(values):
     result = {}
     for value in values:
         key = canonical(value)
-        if key not in KEYS:
+        if key not in KEY_SET:
             continue
         if key in result:
             raise ValueError(f'ambiguous runtime button {key}: {result[key]!r}, {value!r}')
@@ -28,16 +31,16 @@ def resolve_keys(values):
 
 
 def validate(mapping):
-    if set(mapping)!=set(KEYS): raise ValueError('Incomplete action layout')
+    if set(mapping)!=KEY_SET: raise ValueError('Incomplete action layout')
     assigned=[v for v in mapping.values() if v is not None]
-    if any(v not in KEYS for v in assigned) or len(assigned)!=len(set(assigned)):
+    if any(v not in KEY_SET for v in assigned) or len(assigned)!=len(set(assigned)):
         raise ValueError('Invalid or duplicate controller assignment')
     return mapping
 
 
 def assign(mapping,source,target,swap=True):
     validate(mapping)
-    if source not in KEYS or target is not None and target not in KEYS:
+    if source not in KEY_SET or target is not None and target not in KEY_SET:
         raise ValueError('Reserved or unsupported controller button')
     result = dict(mapping)
     previous = result[source]
@@ -67,8 +70,6 @@ def encode(mapping,baseline):
 
 
 # JSON-safe queued user preferences, applied against the reflected native layout.
-import copy
-
 VALUES=('Default','Unbound',*SHORT.values())
 CONTEXTS=('foot','vehicle')
 
@@ -86,7 +87,7 @@ def state(value):
         if not isinstance(item,dict) or item.get('context') not in CONTEXTS:
             raise ValueError('Invalid pending context')
         if item.get('action')=='reset': continue
-        if item.get('action') not in KEYS or item.get('value') not in VALUES or not isinstance(item.get('swap'),bool):
+        if item.get('action') not in KEY_SET or item.get('value') not in VALUES or not isinstance(item.get('swap'),bool):
             raise ValueError('Invalid pending binding edit')
     return result
 
