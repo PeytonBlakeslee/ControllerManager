@@ -6,6 +6,9 @@ Changes since 1.0.0.
 
 Largely rewritten, for Borderlands 2 and The Pre-Sequel. Your settings are kept.
 
+### Install
+- Available as a single `ControllerManager.sdkmod` file, or as a ZIP with the mod's folder. Use only one. **Delete the old `sdk_mods/ControllerManager` folder first**, or the game may keep loading the old version.
+
 ### New
 - The Pre-Sequel is supported.
 - Y resets a sensitivity, and keyboard users can use Delete and Backspace.

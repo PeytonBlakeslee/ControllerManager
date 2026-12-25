@@ -1,11 +1,13 @@
-"""Builds the file players install, in dist/. The same source always gives the same bytes."""
+"""Builds both downloads in dist/: a .sdkmod file, and a ZIP to extract into sdk_mods.
+
+They have the same contents, and the same source always gives the same bytes.
+"""
 import re
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = next(path for path in (ROOT / "mod").iterdir() if path.is_dir())
-SDKMOD = False  # A single .sdkmod file, or a ZIP to extract into sdk_mods
 
 
 def contents():
@@ -29,20 +31,24 @@ def mod_version(files):
     return version
 
 
-def main():
-    files = contents()
-    for name, data in files.items():
-        if name.endswith(".py"):
-            compile(data, name, "exec")
-    version = mod_version(files)
-    output = ROOT / "dist" / (f"{MOD.name}.sdkmod" if SDKMOD else f"{MOD.name}-v{version}.zip")
+def write(output, files):
     output.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(output, "w") as archive:
         for name, data in files.items():
             info = zipfile.ZipInfo(f"{MOD.name}/{name}", (2020, 1, 1, 0, 0, 0))
             info.compress_type, info.external_attr = zipfile.ZIP_DEFLATED, 0o644 << 16
             archive.writestr(info, data)
-    print(f"{version}: {output} ({output.stat().st_size:,} bytes)")
+    print(f"{output} ({output.stat().st_size:,} bytes)")
+
+
+def main():
+    files = contents()
+    for name, data in files.items():
+        if name.endswith(".py"):
+            compile(data, name, "exec")
+    version = mod_version(files)
+    for name in (f"{MOD.name}.sdkmod", f"{MOD.name}-v{version}.zip"):
+        write(ROOT / "dist" / name, files)
 
 
 if __name__ == "__main__":
