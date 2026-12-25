@@ -502,9 +502,12 @@ class Runtime:
 
     def retry_pending_restore(self) -> None:
         """Try again to hand the input table back after an interrupted disable."""
-        if self.active or self.bindings.drain_hook is not None or not self.bindings.has_pending_restore:
+        if self.active or not self.bindings.can_retry_restore:
             return
         try:
+            # The recorded hook may have stopped receiving callbacks. Replace it once
+            # and wait for two fresh released-input boundaries before restoring.
+            self.bindings.cancel_drain()
             self.bindings.disable()
         except Exception as exc:
             self.report.warn('binding_drain_retry', f'Binding cleanup retry unavailable: {type(exc).__name__}: {exc}')

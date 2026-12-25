@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.1
+
+Using a shortcut with Start or Back held no longer opens a menu on release. Retry Pending Binding Restore now restarts the wait for released buttons if a callback stops.
+
 ## 2.6.0
 
 Changes since 1.0.0.

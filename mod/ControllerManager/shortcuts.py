@@ -463,15 +463,11 @@ class ShortcutDispatcher:
             return False
         if len(self.modifiers) >= 2:
             return False
-        modifier = next(iter(self.modifiers)) if len(self.modifiers) == 1 else None
-        action = self.lookup.get((button, modifier)) if modifier else None
+        modifier = next(iter(self.modifiers), None)
+        action = self.lookup.get((button, modifier))
         binding = self._enabled_binding(action)
-        if binding is None and modifier is None:
-            action = self.lookup.get((button, None))
-            binding = self._enabled_binding(action)
-        elif binding is None and modifier is not None:
-            # Single modifier held, but no valid (button, modifier) binding: fall back to unmodified.
-            modifier = None
+        if binding is None and modifier is not None:
+            # A plain shortcut also consumes the held modifier's menu tap.
             action = self.lookup.get((button, None))
             binding = self._enabled_binding(action)
         if binding is None:

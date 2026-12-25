@@ -144,7 +144,7 @@ class Menu:
             )
         yield self.settings.layouts_enabled
         yield self.settings.auto_swap
-        if not self.runtime.active and self.runtime.bindings.has_pending_restore:
+        if not self.runtime.active and self.runtime.bindings.can_retry_restore:
             yield ButtonOption(
                 identifier='retry_pending_restore', display_name='Retry Pending Binding Restore',
                 description='Your normal controller layout has not been restored yet. Press this, then release '

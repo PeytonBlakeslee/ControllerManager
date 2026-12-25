@@ -99,6 +99,10 @@ class BindingRuntime:
         return self._drain_hooks.ledger[0] if self._drain_hooks.ledger else None
 
     @property
+    def can_retry_restore(self) -> bool:
+        return not self.draining and not self._native_transition_pending and self.has_pending_restore
+
+    @property
     def has_pending_restore(self) -> bool:
         return bool(
             self._drain_hooks.ledger
@@ -848,18 +852,14 @@ class BindingRuntime:
             return
         pi = self.pi() if self.pi is not None else None
         pc = self.get_pc()
-        if pi is None:
-            self.applied = {}
-            self.latent_applied = None
-            self.compat.restore()
-            self._clear_override_state()
-            self.cancel_drain()
-            return
-        if pc is None or not same(pc.PlayerInput, pi):
-            if self.override_active:
-                self.restore_user_native(recapture=False)
+        if pi is None or pc is None or not same(pc.PlayerInput, pi):
+            if pi is None:
+                self.applied = {}
+                self.latent_applied = None
+                self.compat.restore()
+                self._clear_override_state()
             else:
-                self.restore_owned()
+                self._finish_restore(recapture=False)
             self.cancel_drain()
             self.drain_failures = 0
             self.drain_stalled = False

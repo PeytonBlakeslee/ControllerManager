@@ -1,4 +1,4 @@
-# Controller Manager 2.6.0
+# Controller Manager 2.6.1
 
 Separate controller layouts for walking and driving, look sensitivity, and controller shortcuts for your other mods, in Borderlands 2 and Borderlands: The Pre-Sequel.
 
